@@ -1,29 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-/**
- * Toast Component
- * Auto-dismiss notification at bottom right of screen.
- *
- * @param {string} message - Text to show
- * @param {string} type    - 'success' | 'error' | 'info'
- * @param {function} onClose - Callback when dismissed
- */
-const Toast = ({ message, type = 'success', onClose }) => {
+const Toast = ({ message, type = "success", onClose }) => {
   useEffect(() => {
     const t = setTimeout(onClose, 3000);
     return () => clearTimeout(t);
   }, [onClose]);
 
   const colors = {
-    success: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
-    error:   'bg-rose-500/15 border-rose-500/30 text-rose-300',
-    info:    'bg-sky-500/15 border-sky-500/30 text-sky-300',
+    success: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
+    error: "bg-rose-500/15 border-rose-500/30 text-rose-300",
+    info: "bg-sky-500/15 border-sky-500/30 text-sky-300",
   };
 
   const icons = {
-    success: '✓',
-    error:   '✕',
-    info:    'ℹ',
+    success: "✓",
+    error: "✕",
+    info: "ℹ",
   };
 
   return (

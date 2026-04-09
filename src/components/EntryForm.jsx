@@ -1,30 +1,46 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 // Icons as inline SVGs for zero dependency
 const MapPinIcon = () => (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  <svg
+    className="w-4 h-4"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+    />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+    />
   </svg>
 );
 
 const RouteIcon = () => (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+  <svg
+    className="w-4 h-4"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
+    />
   </svg>
 );
 
-const EMPTY_FORM = { from: '', to: '', distance: '', date: '' };
+const EMPTY_FORM = { from: "", to: "", distance: "", date: "" };
 
-/**
- * EntryForm Component
- * Handles both adding new entries and editing existing ones.
- *
- * @param {function} onAdd - Callback to add a new entry
- * @param {object|null} editEntry - Entry object to edit (null if adding)
- * @param {function} onUpdate - Callback to update existing entry
- * @param {function} onCancelEdit - Callback to cancel edit mode
- */
 const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
@@ -47,11 +63,15 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
 
   const validate = () => {
     const newErrors = {};
-    if (!form.from.trim()) newErrors.from = 'Origin city is required';
-    if (!form.to.trim()) newErrors.to = 'Destination city is required';
-    if (!form.distance || isNaN(form.distance) || parseFloat(form.distance) <= 0)
-      newErrors.distance = 'Enter a valid distance > 0';
-    if (!form.date) newErrors.date = 'Date is required';
+    if (!form.from.trim()) newErrors.from = "Origin city is required";
+    if (!form.to.trim()) newErrors.to = "Destination city is required";
+    if (
+      !form.distance ||
+      isNaN(form.distance) ||
+      parseFloat(form.distance) <= 0
+    )
+      newErrors.distance = "Enter a valid distance > 0";
+    if (!form.date) newErrors.date = "Date is required";
     return newErrors;
   };
 
@@ -59,7 +79,7 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     // Clear error on change
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handleSubmit = async (e) => {
@@ -100,19 +120,25 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
   const isEditing = !!editEntry;
 
   return (
-    <div className={`glass-card p-6 animate-slide-in ${isEditing ? 'border-amber-500/30' : ''}`}>
+    <div
+      className={`glass-card p-6 animate-slide-in ${isEditing ? "border-amber-500/30" : ""}`}
+    >
       {/* Card Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className={`p-2 rounded-xl ${isEditing ? 'bg-amber-500/15 text-amber-400' : 'bg-sky-500/15 text-sky-400'}`}>
+          <div
+            className={`p-2 rounded-xl ${isEditing ? "bg-amber-500/15 text-amber-400" : "bg-sky-500/15 text-sky-400"}`}
+          >
             <RouteIcon />
           </div>
           <div>
             <h2 className="text-base font-bold text-white">
-              {isEditing ? 'Edit Travel Entry' : 'Log Travel Entry'}
+              {isEditing ? "Edit Travel Entry" : "Log Travel Entry"}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              {isEditing ? 'Update your travel record' : 'Add a new route to your log'}
+              {isEditing
+                ? "Update your travel record"
+                : "Add a new route to your log"}
             </p>
           </div>
         </div>
@@ -138,7 +164,7 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
               value={form.from}
               onChange={handleChange}
               placeholder="e.g. Lahore"
-              className={`input-field ${errors.from ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : ''}`}
+              className={`input-field ${errors.from ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20" : ""}`}
             />
             {errors.from && (
               <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
@@ -160,7 +186,7 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
               value={form.to}
               onChange={handleChange}
               placeholder="e.g. Karachi"
-              className={`input-field ${errors.to ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : ''}`}
+              className={`input-field ${errors.to ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20" : ""}`}
             />
             {errors.to && (
               <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
@@ -180,7 +206,7 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
               placeholder="e.g. 125"
               min="0.1"
               step="0.1"
-              className={`input-field ${errors.distance ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : ''}`}
+              className={`input-field ${errors.distance ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20" : ""}`}
             />
             {errors.distance && (
               <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
@@ -197,7 +223,7 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
               name="date"
               value={form.date}
               onChange={handleChange}
-              className={`input-field [color-scheme:dark] ${errors.date ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : ''}`}
+              className={`input-field [color-scheme:dark] ${errors.date ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20" : ""}`}
             />
             {errors.date && (
               <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
@@ -209,12 +235,31 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
 
         {/* Action Buttons */}
         <div className="flex items-center gap-3 mt-5 pt-5 border-t border-slate-800">
-          <button type="submit" disabled={submitting} className={`btn-primary ${isEditing ? 'bg-amber-500 hover:bg-amber-400' : ''} ${submitting ? 'opacity-60 cursor-not-allowed' : ''}`}>
+          <button
+            type="submit"
+            disabled={submitting}
+            className={`btn-primary ${isEditing ? "bg-amber-500 hover:bg-amber-400" : ""} ${submitting ? "opacity-60 cursor-not-allowed" : ""}`}
+          >
             {submitting ? (
               <span className="flex items-center gap-2">
-                <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+                <svg
+                  className="w-4 h-4 animate-spin"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8v8H4z"
+                  />
                 </svg>
                 Saving...
               </span>
@@ -226,7 +271,11 @@ const EntryForm = ({ onAdd, editEntry, onUpdate, onCancelEdit }) => {
           </button>
 
           {isEditing && (
-            <button type="button" onClick={handleCancel} className="btn-secondary">
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="btn-secondary"
+            >
               ✕ Cancel
             </button>
           )}

@@ -1,15 +1,3 @@
-/**
- * FilterBar Component
- * Search input + Month filter dropdown + PDF download + Print buttons
- *
- * Props:
- * - searchQuery, setSearchQuery
- * - selectedMonth, setSelectedMonth
- * - monthOptions   → array of 'YYYY-MM' strings
- * - onExportPDF
- * - onPrint
- */
-
 const formatMonthLabel = (monthStr) => {
   if (!monthStr) return "";
   const [year, month] = monthStr.split("-");
