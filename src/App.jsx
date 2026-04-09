@@ -203,6 +203,8 @@ function App() {
           setSelectedMonth={setSelectedMonth}
           monthOptions={monthOptions}
           onExportPDF={handleExportPDF}
+          profile={profile}
+          showToast={showToast}
           // onPrint={handlePrint}
         />
 

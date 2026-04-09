@@ -12,8 +12,17 @@ const FilterBar = ({
   setSelectedMonth,
   monthOptions,
   onExportPDF,
-  onPrint,
+  profile,
+  showToast,
 }) => {
+  const handleDownload = () => {
+    if (!profile?.repName || !profile?.areaName || !profile?.areaAdmin) {
+      showToast("⚠️ Please complete your profile first", "error");
+      return;
+    }
+    onExportPDF();
+  };
+
   return (
     <div className="no-print flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-wrap">
       {/* Search Input */}
@@ -109,7 +118,10 @@ const FilterBar = ({
       </div>
 
       {/* Download PDF Button */}
-      <button onClick={onExportPDF} className="btn-primary whitespace-nowrap">
+      <button
+        onClick={handleDownload}
+        className="btn-primary whitespace-nowrap"
+      >
         <svg
           className="w-4 h-4"
           fill="none"
